@@ -201,13 +201,11 @@ def draw_game():
 
     if over:
         screen.clear()
-        music.play('badend')
         screen.blit("background_badend", (0, 0))
         back_menu_title.draw()
         screen.draw.text("Game Over!", center=(WIDTH / 2, 80), fontsize=34, color="red")
     if win:
         screen.clear()
-        music.play('godend')
         screen.blit("background_goodend", (0, 0))
         back_menu_title.draw()
         screen.draw.text("You Win!", center=(WIDTH / 2, 80), fontsize=34, color="green")
@@ -481,6 +479,8 @@ def check_hazards_and_collectibles():
     if player.lives <= 0:
         player.alive = False
         over = True
+        music.stop()
+        music.play('badend')
 
     for diamond in diamonds:
         if player.colliderect(diamond):
@@ -540,6 +540,8 @@ def on_key_down(key):
     if key == keys.F and is_door_open and player.collidelist(doors) != -1:
         win = True
         player.alive = False
+        music.stop()
+        music.play('godend')
 
 
 pgzrun.go()
